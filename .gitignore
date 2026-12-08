@@ -1,0 +1,14 @@
+# Rebuilt by: python etl/extract_transform_load.py
+data/warehouse/
+powerbi/data/fact_sales.csv
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Local tool settings
+.claude/
+
+# Power BI temp files
+*.pbix.bak
+~$*

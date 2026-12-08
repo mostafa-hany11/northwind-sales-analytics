@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Sales Dashboard 2020–2022</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f5f6f8;
+    --surface-1: #ffffff;
+    --border: #e3e6ea;
+    --grid: #ececec;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --series-1-soft: #cfd4da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #111111;
+      --surface-1: #191919;
+      --border: #2e2e2e;
+      --grid: #2b2b2b;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --series-1-soft: #3d434a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+    font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; padding: 24px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0; font-weight: 650; }
+  .sub { color: var(--text-secondary); margin-top: 2px; }
+  .filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .filters label { color: var(--text-secondary); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  select, button { font: inherit; color: var(--text-primary); background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
+  button { cursor: pointer; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { color: var(--text-secondary); font-size: 13px; }
+  .kpi .value { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .note { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .chart h2 { font-size: 15px; margin: 0; font-weight: 600; }
+  .chart .desc { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 4px; }
+  .plot { height: 300px; }
+  .insight { border-left: 3px solid var(--series-1); }
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 16px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Northwind Sales Dashboard 2020–2022</h1>
+      <div class="sub">Food trading company · revenue = price × quantity × (1 − discount) · source: star-schema warehouse</div>
+    </div>
+    <div class="filters">
+      <label>Year <select id="f-year"></select></label>
+      <label>Category <select id="f-category"></select></label>
+      <button id="f-reset" type="button">Reset</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key figures">
+    <div class="card kpi"><div class="label">Revenue</div><div class="value" id="k-revenue">–</div><div class="note" id="k-revenue-note"></div></div>
+    <div class="card kpi"><div class="label">Orders</div><div class="value" id="k-orders">–</div><div class="note" id="k-orders-note"></div></div>
+    <div class="card kpi"><div class="label">Active customers</div><div class="value" id="k-customers">–</div><div class="note">ordered at least once</div></div>
+    <div class="card kpi"><div class="label">Avg order value</div><div class="value" id="k-aov">–</div><div class="note" id="k-aov-note">revenue ÷ orders</div></div>
+    <div class="card kpi"><div class="label">Orders shipped late</div><div class="value" id="k-late">–</div><div class="note">shipped after the promised day</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card chart"><h2>Revenue by month</h2><div class="desc">Peaks in July, August and December; low in April.</div><div class="plot" id="c-month"></div></div>
+    <div class="card chart"><h2>Revenue by category</h2><div class="desc">Beverages lead, mainly through one premium wine.</div><div class="plot" id="c-category"></div></div>
+    <div class="card chart"><h2>Top 10 products</h2><div class="desc">Côte de Blaye alone brings about 12 % of all revenue.</div><div class="plot" id="c-product"></div></div>
+    <div class="card chart"><h2>Top 10 countries</h2><div class="desc">USA, France and Germany are the largest markets.</div><div class="plot" id="c-country"></div></div>
+    <div class="card chart insight"><h2>Late orders by promised delivery window</h2><div class="desc">The shorter the promise, the later the order. Shipping takes ~8 days whatever is promised.</div><div class="plot" id="c-window"></div></div>
+    <div class="card chart"><h2>Late orders by shipper</h2><div class="desc">The carriers perform almost the same, so they are not the cause.</div><div class="plot" id="c-shipper"></div></div>
+  </section>
+
+  <footer>Data: extended Northwind sample database (partly generated). Built with SQL, Python (ETL into a star schema) and Plotly. With a category selected, orders and customers count orders that contain that category.</footer>
+</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const L = DATA.lookups;
+const col = (table) => Object.fromEntries(table.columns.map((c, i) => [c, i]));
+const O = col(DATA.orders), P = col(DATA.products);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const css = (name) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+const fmtMoney = (v) => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : v.toFixed(0);
+const fmtInt = (v) => Math.round(v).toLocaleString('en-US');
+
+// ---------- filters
+const fYear = document.getElementById('f-year'), fCat = document.getElementById('f-category');
+fYear.innerHTML = ['All years', 2020, 2021, 2022].map((y, i) => `<option value="${i ? y : ''}">${y}</option>`).join('');
+fCat.innerHTML = '<option value="">All categories</option>' + L.category.map((c, i) => `<option value="${i}">${c}</option>`).join('');
+fYear.onchange = fCat.onchange = render;
+document.getElementById('f-reset').onclick = () => { fYear.value = ''; fCat.value = ''; render(); };
+
+function filtered(year, cat) {
+  return DATA.orders.rows.filter(r => (year === null || r[O.year] === year) && (cat === null || r[O.category] === cat));
+}
+
+function kpis(rows) {
+  const orders = new Map();               // order_id -> is_late
+  const customers = new Set();
+  let revenue = 0;
+  for (const r of rows) { revenue += r[O.revenue]; orders.set(r[O.order_id], r[O.is_late]); customers.add(r[O.customer]); }
+  let late = 0; for (const v of orders.values()) late += v;
+  return { revenue, orders: orders.size, customers: customers.size, late: orders.size ? late / orders.size : 0 };
+}
+
+// ---------- charts
+function baseLayout(extra = {}) {
+  return Object.assign({
+    margin: { l: 10, r: 16, t: 8, b: 36 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: 'Segoe UI, system-ui, sans-serif', size: 12, color: css('--text-secondary') },
+    hoverlabel: { bgcolor: css('--surface-1'), bordercolor: css('--border'), font: { color: css('--text-primary') } },
+    showlegend: false, bargap: 0.35,
+  }, extra);
+}
+const axis = (extra = {}) => Object.assign({ gridcolor: css('--grid'), zeroline: false, linecolor: css('--border'),
+  tickfont: { color: css('--text-secondary') }, automargin: true, fixedrange: true }, extra);
+const CONFIG = { displayModeBar: false, responsive: true };
+
+function hbar(el, labels, values, fmt, hoverFmt) {
+  // largest at the top
+  Plotly.react(el, [{
+    type: 'bar', orientation: 'h', y: labels.slice().reverse(), x: values.slice().reverse(),
+    marker: { color: css('--series-1'), cornerradius: 4 },
+    text: values.slice().reverse().map(fmt), textposition: 'outside', cliponaxis: false,
+    textfont: { color: css('--text-primary') },
+    hovertemplate: '%{y}<br><b>%{customdata}</b><extra></extra>', customdata: values.slice().reverse().map(hoverFmt || fmt),
+  }], baseLayout({ xaxis: axis({ showgrid: true, showticklabels: false }), yaxis: axis({ showgrid: false, ticksuffix: '  ' }),
+    margin: { l: 10, r: 56, t: 6, b: 10 } }), CONFIG);
+}
+
+function vbar(el, labels, values, fmt, hoverExtra, yTitle) {
+  Plotly.react(el, [{
+    type: 'bar', x: labels, y: values, marker: { color: css('--series-1'), cornerradius: 4 },
+    text: values.map(fmt), textposition: 'outside', cliponaxis: false, textfont: { color: css('--text-primary') },
+    customdata: hoverExtra, hovertemplate: '%{x}<br><b>%{text}</b> late<br>%{customdata}<extra></extra>',
+  }], baseLayout({ xaxis: axis({ showgrid: false, title: { text: yTitle, font: { size: 12 } } }),
+    yaxis: axis({ ticksuffix: ' %', rangemode: 'tozero', range: [0, Math.max(...values, 1) * 1.18] }) }), CONFIG);
+}
+
+function render() {
+  const year = fYear.value ? +fYear.value : null;
+  const cat = fCat.value !== '' ? +fCat.value : null;
+  const rows = filtered(year, cat);
+  const k = kpis(rows);
+
+  // KPI cards, with change vs. previous year when one year is selected
+  document.getElementById('k-revenue').textContent = fmtMoney(k.revenue);
+  document.getElementById('k-orders').textContent = fmtInt(k.orders);
+  document.getElementById('k-customers').textContent = fmtInt(k.customers);
+  document.getElementById('k-aov').textContent = k.orders ? fmtMoney(k.revenue / k.orders) : '–';
+  document.getElementById('k-late').textContent = (100 * k.late).toFixed(1) + ' %';
+  const notes = { rev: 'all three years', ord: 'all three years' };
+  if (year && year > 2020) {
+    const p = kpis(filtered(year - 1, cat));
+    const pct = (a, b) => `${a >= b ? '▲' : '▼'} ${Math.abs(100 * (a / b - 1)).toFixed(1)} % vs ${year - 1}`;
+    notes.rev = pct(k.revenue, p.revenue); notes.ord = pct(k.orders, p.orders);
+  } else if (year) { notes.rev = notes.ord = 'first year in scope'; }
+  document.getElementById('k-revenue-note').textContent = notes.rev;
+  document.getElementById('k-orders-note').textContent = notes.ord;
+
+  // Revenue by month (one line; 36 months for all years, 12 for one year)
+  const byMonth = new Map();
+  for (const r of rows) { const key = r[O.year] * 100 + r[O.month]; byMonth.set(key, (byMonth.get(key) || 0) + r[O.revenue]); }
+  const keys = [...byMonth.keys()].sort((a, b) => a - b);
+  const xs = keys.map(k2 => `${Math.floor(k2 / 100)}-${String(k2 % 100).padStart(2, '0')}-01`);
+  Plotly.react('c-month', [{
+    type: 'scatter', mode: 'lines+markers', x: xs, y: keys.map(k2 => byMonth.get(k2)),
+    line: { color: css('--series-1'), width: 2 }, marker: { size: 8, color: css('--series-1'), line: { color: css('--surface-1'), width: 2 } },
+    hovertemplate: '%{x|%b %Y}<br><b>%{customdata}</b><extra></extra>', customdata: keys.map(k2 => fmtMoney(byMonth.get(k2))),
+  }], baseLayout({ hovermode: 'x', xaxis: axis({ showgrid: false, tickformat: year ? '%b' : '%b %Y', showspikes: true,
+      spikemode: 'across', spikethickness: 1, spikecolor: css('--text-secondary'), spikedash: 'dot' }),
+    yaxis: axis({ rangemode: 'tozero', tickformat: '.2s' }) }), CONFIG);
+
+  // Revenue by category (always all categories; the selected one stays the same color, others fade)
+  const byCat = new Array(L.category.length).fill(0);
+  for (const r of filtered(year, null)) byCat[r[O.category]] += r[O.revenue];
+  const catOrder = byCat.map((v, i) => i).sort((a, b) => byCat[b] - byCat[a]);
+  Plotly.react('c-category', [{
+    type: 'bar', orientation: 'h', y: catOrder.map(i => L.category[i]).reverse(), x: catOrder.map(i => byCat[i]).reverse(),
+    marker: { cornerradius: 4, color: catOrder.map(i => cat === null || i === cat ? css('--series-1') : css('--series-1-soft')).reverse() },
+    text: catOrder.map(i => fmtMoney(byCat[i])).reverse(), textposition: 'outside', cliponaxis: false, textfont: { color: css('--text-primary') },
+    hovertemplate: '%{y}<br><b>%{text}</b><extra></extra>',
+  }], baseLayout({ xaxis: axis({ showticklabels: false }), yaxis: axis({ showgrid: false, ticksuffix: '  ' }),
+    margin: { l: 10, r: 56, t: 6, b: 10 } }), CONFIG);
+
+  // Top 10 products
+  const byProd = new Map();
+  for (const r of DATA.products.rows) {
+    if ((year === null || r[P.year] === year) && (cat === null || r[P.category] === cat))
+      byProd.set(r[P.product], (byProd.get(r[P.product]) || 0) + r[P.revenue]);
+  }
+  const topProd = [...byProd.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  hbar('c-product', topProd.map(([i]) => L.product[i]), topProd.map(([, v]) => v), fmtMoney);
+
+  // Top 10 countries
+  const byCountry = new Map();
+  for (const r of rows) byCountry.set(r[O.country], (byCountry.get(r[O.country]) || 0) + r[O.revenue]);
+  const topC = [...byCountry.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  hbar('c-country', topC.map(([i]) => L.country[i]), topC.map(([, v]) => v), fmtMoney);
+
+  // Late % by promised window and by shipper (distinct orders)
+  const lateBy = (field, n) => {
+    const seen = new Set(), tot = new Array(n).fill(0), late = new Array(n).fill(0);
+    for (const r of rows) { if (seen.has(r[O.order_id])) continue; seen.add(r[O.order_id]); tot[r[field]]++; late[r[field]] += r[O.is_late]; }
+    return { pct: tot.map((t, i) => t ? 100 * late[i] / t : 0), tot, late };
+  };
+  const w = lateBy(O.window, L.window.length);
+  vbar('c-window', L.window.map(s => s + ' days'), w.pct, v => v.toFixed(0) + ' %',
+       w.tot.map((t, i) => `${fmtInt(w.late[i])} of ${fmtInt(t)} orders`), 'days promised to the customer');
+  const s = lateBy(O.shipper, L.shipper.length);
+  vbar('c-shipper', L.shipper, s.pct, v => v.toFixed(1) + ' %',
+       s.tot.map((t, i) => `${fmtInt(s.late[i])} of ${fmtInt(t)} orders`), '');
+}
+
+render();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+</script>
+</body>
+</html>

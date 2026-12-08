@@ -1,0 +1,10 @@
+﻿employee_key,employee_id,employee_name,title,manager,city,country
+1,1,Nancy Davolio,Sales Representative,Andrew Fuller,Seattle,USA
+2,2,Andrew Fuller,"Vice President, Sales",(none),Tacoma,USA
+3,3,Janet Leverling,Sales Representative,Andrew Fuller,Kirkland,USA
+4,4,Margaret Peacock,Sales Representative,Andrew Fuller,Redmond,USA
+5,5,Steven Buchanan,Sales Manager,Andrew Fuller,London,UK
+6,6,Michael Suyama,Sales Representative,Steven Buchanan,London,UK
+7,7,Robert King,Sales Representative,Steven Buchanan,London,UK
+8,8,Laura Callahan,Inside Sales Coordinator,Andrew Fuller,Seattle,USA
+9,9,Anne Dodsworth,Sales Representative,Steven Buchanan,London,UK

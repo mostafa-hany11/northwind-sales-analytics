@@ -1,0 +1,31 @@
+// Northwind Sales Dashboard – DAX measures (star-schema model)
+// In Power BI: right-click the table fact_sales > New measure, paste ONE measure, press Enter.
+// Tables: fact_sales, fact_orders, dim_date, dim_customer, dim_product, dim_employee, dim_shipper
+
+// ---------- Sales (from fact_sales, one row per order line)
+Total Revenue = SUM ( fact_sales[revenue] )
+
+Orders = DISTINCTCOUNT ( fact_sales[order_id] )
+
+Customers = DISTINCTCOUNT ( fact_sales[customer_key] )
+
+Units Sold = SUM ( fact_sales[quantity] )
+
+Avg Order Value = DIVIDE ( [Total Revenue], [Orders] )
+
+// ---------- Time intelligence (needs dim_date marked as date table)
+Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+
+// ---------- Shares and ranking
+Revenue Share % = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_product ) ) )
+
+Product Rank = RANKX ( ALLSELECTED ( dim_product[product_name] ), [Total Revenue] )
+
+// ---------- Delivery (from fact_orders, one row per order)
+Late Orders % = DIVIDE ( SUM ( fact_orders[is_late] ), COUNTROWS ( fact_orders ) )
+
+Avg Days to Ship = AVERAGE ( fact_orders[days_to_ship] )
+
+Avg Freight = AVERAGE ( fact_orders[freight] )

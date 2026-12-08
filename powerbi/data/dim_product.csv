@@ -1,0 +1,78 @@
+﻿product_key,product_id,product_name,category,supplier,supplier_country,list_price,discontinued
+1,1,Chai,Beverages,Exotic Liquids,UK,18.0,0
+2,2,Chang,Beverages,Exotic Liquids,UK,19.0,0
+3,3,Aniseed Syrup,Condiments,Exotic Liquids,UK,10.0,0
+4,4,Chef Anton's Cajun Seasoning,Condiments,New Orleans Cajun Delights,USA,22.0,0
+5,5,Chef Anton's Gumbo Mix,Condiments,New Orleans Cajun Delights,USA,21.35,1
+6,6,Grandma's Boysenberry Spread,Condiments,Grandma Kelly's Homestead,USA,25.0,0
+7,7,Uncle Bob's Organic Dried Pears,Produce,Grandma Kelly's Homestead,USA,30.0,0
+8,8,Northwoods Cranberry Sauce,Condiments,Grandma Kelly's Homestead,USA,40.0,0
+9,9,Mishi Kobe Niku,Meat/Poultry,Tokyo Traders,Japan,97.0,1
+10,10,Ikura,Seafood,Tokyo Traders,Japan,31.0,0
+11,11,Queso Cabrales,Dairy Products,Cooperativa de Quesos 'Las Cabras',Spain,21.0,0
+12,12,Queso Manchego La Pastora,Dairy Products,Cooperativa de Quesos 'Las Cabras',Spain,38.0,0
+13,13,Konbu,Seafood,Mayumi's,Japan,6.0,0
+14,14,Tofu,Produce,Mayumi's,Japan,23.25,0
+15,15,Genen Shouyu,Condiments,Mayumi's,Japan,15.5,0
+16,16,Pavlova,Confections,"Pavlova, Ltd.",Australia,17.45,0
+17,17,Alice Mutton,Meat/Poultry,"Pavlova, Ltd.",Australia,39.0,1
+18,18,Carnarvon Tigers,Seafood,"Pavlova, Ltd.",Australia,62.5,0
+19,19,Teatime Chocolate Biscuits,Confections,"Specialty Biscuits, Ltd.",UK,9.2,0
+20,20,Sir Rodney's Marmalade,Confections,"Specialty Biscuits, Ltd.",UK,81.0,0
+21,21,Sir Rodney's Scones,Confections,"Specialty Biscuits, Ltd.",UK,10.0,0
+22,22,Gustaf's Knäckebröd,Grains/Cereals,PB Knäckebröd AB,Sweden ,21.0,0
+23,23,Tunnbröd,Grains/Cereals,PB Knäckebröd AB,Sweden ,9.0,0
+24,24,Guaraná Fantástica,Beverages,Refrescos Americanas LTDA,Brazil,4.5,1
+25,25,NuNuCa Nuß-Nougat-Creme,Confections,Heli Süßwaren GmbH & Co. KG,Germany,14.0,0
+26,26,Gumbär Gummibärchen,Confections,Heli Süßwaren GmbH & Co. KG,Germany,31.23,0
+27,27,Schoggi Schokolade,Confections,Heli Süßwaren GmbH & Co. KG,Germany,43.9,0
+28,28,Rössle Sauerkraut,Produce,Plutzer Lebensmittelgroßmärkte AG,Germany,45.6,1
+29,29,Thüringer Rostbratwurst,Meat/Poultry,Plutzer Lebensmittelgroßmärkte AG,Germany,123.79,1
+30,30,Nord-Ost Matjeshering,Seafood,Nord-Ost-Fisch Handelsgesellschaft mbH,Germany,25.89,0
+31,31,Gorgonzola Telino,Dairy Products,Formaggi Fortini s.r.l.,Italy,12.5,0
+32,32,Mascarpone Fabioli,Dairy Products,Formaggi Fortini s.r.l.,Italy,32.0,0
+33,33,Geitost,Dairy Products,Norske Meierier,Norway,2.5,0
+34,34,Sasquatch Ale,Beverages,Bigfoot Breweries,USA,14.0,0
+35,35,Steeleye Stout,Beverages,Bigfoot Breweries,USA,18.0,0
+36,36,Inlagd Sill,Seafood,Svensk Sjöföda AB,Sweden,19.0,0
+37,37,Gravad lax,Seafood,Svensk Sjöföda AB,Sweden,26.0,0
+38,38,Côte de Blaye,Beverages,Aux joyeux ecclésiastiques,France,263.5,0
+39,39,Chartreuse verte,Beverages,Aux joyeux ecclésiastiques,France,18.0,0
+40,40,Boston Crab Meat,Seafood,New England Seafood Cannery,USA,18.4,0
+41,41,Jack's New England Clam Chowder,Seafood,New England Seafood Cannery,USA,9.65,0
+42,42,Singaporean Hokkien Fried Mee,Grains/Cereals,Leka Trading,Singapore,14.0,1
+43,43,Ipoh Coffee,Beverages,Leka Trading,Singapore,46.0,0
+44,44,Gula Malacca,Condiments,Leka Trading,Singapore,19.45,0
+45,45,Rogede sild,Seafood,Lyngbysild,Denmark,9.5,0
+46,46,Spegesild,Seafood,Lyngbysild,Denmark,12.0,0
+47,47,Zaanse koeken,Confections,Zaanse Snoepfabriek,Netherlands,9.5,0
+48,48,Chocolade,Confections,Zaanse Snoepfabriek,Netherlands,12.75,0
+49,49,Maxilaku,Confections,Karkki Oy,Finland,20.0,0
+50,50,Valkoinen suklaa,Confections,Karkki Oy,Finland,16.25,0
+51,51,Manjimup Dried Apples,Produce,"G'day, Mate",Australia,53.0,0
+52,52,Filo Mix,Grains/Cereals,"G'day, Mate",Australia,7.0,0
+53,53,Perth Pasties,Meat/Poultry,"G'day, Mate",Australia,32.8,1
+54,54,Tourtière,Meat/Poultry,Ma Maison,Canada,7.45,0
+55,55,Pâté chinois,Meat/Poultry,Ma Maison,Canada,24.0,0
+56,56,Gnocchi di nonna Alice,Grains/Cereals,Pasta Buttini s.r.l.,Italy,38.0,0
+57,57,Ravioli Angelo,Grains/Cereals,Pasta Buttini s.r.l.,Italy,19.5,0
+58,58,Escargots de Bourgogne,Seafood,Escargots Nouveaux,France,13.25,0
+59,59,Raclette Courdavault,Dairy Products,Gai pâturage,France,55.0,0
+60,60,Camembert Pierrot,Dairy Products,Gai pâturage,France,34.0,0
+61,61,Sirop d'érable,Condiments,Forêts d'érables,Canada,28.5,0
+62,62,Tarte au sucre,Confections,Forêts d'érables,Canada,49.3,0
+63,63,Vegie-spread,Condiments,"Pavlova, Ltd.",Australia,43.9,0
+64,64,Wimmers gute Semmelknödel,Grains/Cereals,Plutzer Lebensmittelgroßmärkte AG,Germany,33.25,0
+65,65,Louisiana Fiery Hot Pepper Sauce,Condiments,New Orleans Cajun Delights,USA,21.05,0
+66,66,Louisiana Hot Spiced Okra,Condiments,New Orleans Cajun Delights,USA,17.0,0
+67,67,Laughing Lumberjack Lager,Beverages,Bigfoot Breweries,USA,14.0,0
+68,68,Scottish Longbreads,Confections,"Specialty Biscuits, Ltd.",UK,12.5,0
+69,69,Gudbrandsdalsost,Dairy Products,Norske Meierier,Norway,36.0,0
+70,70,Outback Lager,Beverages,"Pavlova, Ltd.",Australia,15.0,0
+71,71,Flotemysost,Dairy Products,Norske Meierier,Norway,21.5,0
+72,72,Mozzarella di Giovanni,Dairy Products,Formaggi Fortini s.r.l.,Italy,34.8,0
+73,73,Röd Kaviar,Seafood,Svensk Sjöföda AB,Sweden,15.0,0
+74,74,Longlife Tofu,Produce,Tokyo Traders,Japan,10.0,0
+75,75,Rhönbräu Klosterbier,Beverages,Plutzer Lebensmittelgroßmärkte AG,Germany,7.75,0
+76,76,Lakkalikööri,Beverages,Karkki Oy,Finland,18.0,0
+77,77,Original Frankfurter grüne Soße,Condiments,Plutzer Lebensmittelgroßmärkte AG,Germany,13.0,0

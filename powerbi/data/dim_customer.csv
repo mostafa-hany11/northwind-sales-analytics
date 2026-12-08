@@ -1,0 +1,94 @@
+﻿customer_key,customer_id,customer_name,city,country,region
+1,ALFKI,Alfreds Futterkiste,Berlin,Germany,Western Europe
+2,ANATR,Ana Trujillo Emparedados y helados,México D.F.,Mexico,Central America
+3,ANTON,Antonio Moreno Taquería,México D.F.,Mexico,Central America
+4,AROUT,Around the Horn,London,UK,British Isles
+5,BERGS,Berglunds snabbköp,Luleå,Sweden,Northern Europe
+6,BLAUS,Blauer See Delikatessen,Mannheim,Germany,Western Europe
+7,BLONP,Blondesddsl père et fils,Strasbourg,France,Western Europe
+8,BOLID,Bólido Comidas preparadas,Madrid,Spain,Southern Europe
+9,BONAP,Bon app',Marseille,France,Western Europe
+10,BOTTM,Bottom-Dollar Markets,Tsawassen,Canada,North America
+11,BSBEV,B's Beverages,London,UK,British Isles
+12,CACTU,Cactus Comidas para llevar,Buenos Aires,Argentina,South America
+13,CENTC,Centro comercial Moctezuma,México D.F.,Mexico,Central America
+14,CHOPS,Chop-suey Chinese,Bern,Switzerland,Western Europe
+15,COMMI,Comércio Mineiro,Sao Paulo,Brazil,South America
+16,CONSH,Consolidated Holdings,London,UK,British Isles
+17,DRACD,Drachenblut Delikatessen,Aachen,Germany,Western Europe
+18,DUMON,Du monde entier,Nantes,France,Western Europe
+19,EASTC,Eastern Connection,London,UK,British Isles
+20,ERNSH,Ernst Handel,Graz,Austria,Western Europe
+21,FAMIA,Familia Arquibaldo,Sao Paulo,Brazil,South America
+22,FISSA,FISSA Fabrica Inter. Salchichas S.A.,Madrid,Spain,Southern Europe
+23,FOLIG,Folies gourmandes,Lille,France,Western Europe
+24,FOLKO,Folk och fä HB,Bräcke,Sweden,Northern Europe
+25,FRANK,Frankenversand,München,Germany,Western Europe
+26,FRANR,France restauration,Nantes,France,Western Europe
+27,FRANS,Franchi S.p.A.,Torino,Italy,Southern Europe
+28,FURIB,Furia Bacalhau e Frutos do Mar,Lisboa,Portugal,Southern Europe
+29,GALED,Galería del gastrónomo,Barcelona,Spain,Southern Europe
+30,GODOS,Godos Cocina Típica,Sevilla,Spain,Southern Europe
+31,GOURL,Gourmet Lanchonetes,Campinas,Brazil,South America
+32,GREAL,Great Lakes Food Market,Eugene,USA,North America
+33,GROSR,GROSELLA-Restaurante,Caracas,Venezuela,South America
+34,HANAR,Hanari Carnes,Rio de Janeiro,Brazil,South America
+35,HILAA,HILARION-Abastos,San Cristóbal,Venezuela,South America
+36,HUNGC,Hungry Coyote Import Store,Elgin,USA,North America
+37,HUNGO,Hungry Owl All-Night Grocers,Cork,Ireland,British Isles
+38,ISLAT,Island Trading,Cowes,UK,British Isles
+39,KOENE,Königlich Essen,Brandenburg,Germany,Western Europe
+40,LACOR,La corne d'abondance,Versailles,France,Western Europe
+41,LAMAI,La maison d'Asie,Toulouse,France,Western Europe
+42,LAUGB,Laughing Bacchus Wine Cellars,Vancouver,Canada,North America
+43,LAZYK,Lazy K Kountry Store,Walla Walla,USA,North America
+44,LEHMS,Lehmanns Marktstand,Frankfurt a.M.,Germany,Western Europe
+45,LETSS,Let's Stop N Shop,San Francisco,USA,North America
+46,LILAS,LILA-Supermercado,Barquisimeto,Venezuela,South America
+47,LINOD,LINO-Delicateses,I. de Margarita,Venezuela,South America
+48,LONEP,Lonesome Pine Restaurant,Portland,USA,North America
+49,MAGAA,Magazzini Alimentari Riuniti,Bergamo,Italy,Southern Europe
+50,MAISD,Maison Dewey,Bruxelles,Belgium,Western Europe
+51,MEREP,Mère Paillarde,Montréal,Canada,North America
+52,MORGK,Morgenstern Gesundkost,Leipzig,Germany,Western Europe
+53,NORTS,North/South,London,UK,British Isles
+54,OCEAN,Océano Atlántico Ltda.,Buenos Aires,Argentina,South America
+55,OLDWO,Old World Delicatessen,Anchorage,USA,North America
+56,OTTIK,Ottilies Käseladen,Köln,Germany,Western Europe
+57,PARIS,Paris spécialités,Paris,France,Western Europe
+58,PERIC,Pericles Comidas clásicas,México D.F.,Mexico,Central America
+59,PICCO,Piccolo und mehr,Salzburg,Austria,Western Europe
+60,PRINI,Princesa Isabel Vinhos,Lisboa,Portugal,Southern Europe
+61,QUEDE,Que Delícia,Rio de Janeiro,Brazil,South America
+62,QUEEN,Queen Cozinha,Sao Paulo,Brazil,South America
+63,QUICK,QUICK-Stop,Cunewalde,Germany,Western Europe
+64,RANCH,Rancho grande,Buenos Aires,Argentina,South America
+65,RATTC,Rattlesnake Canyon Grocery,Albuquerque,USA,North America
+66,REGGC,Reggiani Caseifici,Reggio Emilia,Italy,Southern Europe
+67,RICAR,Ricardo Adocicados,Rio de Janeiro,Brazil,South America
+68,RICSU,Richter Supermarkt,Genève,Switzerland,Western Europe
+69,ROMEY,Romero y tomillo,Madrid,Spain,Southern Europe
+70,SANTG,Santé Gourmet,Stavern,Norway,Scandinavia
+71,SAVEA,Save-a-lot Markets,Boise,USA,North America
+72,SEVES,Seven Seas Imports,London,UK,British Isles
+73,SIMOB,Simons bistro,Kobenhavn,Denmark,Northern Europe
+74,SPECD,Spécialités du monde,Paris,France,Western Europe
+75,SPLIR,Split Rail Beer & Ale,Lander,USA,North America
+76,SUPRD,Suprêmes délices,Charleroi,Belgium,Western Europe
+77,THEBI,The Big Cheese,Portland,USA,North America
+78,THECR,The Cracker Box,Butte,USA,North America
+79,TOMSP,Toms Spezialitäten,Münster,Germany,Western Europe
+80,TORTU,Tortuga Restaurante,México D.F.,Mexico,Central America
+81,TRADH,Tradição Hipermercados,Sao Paulo,Brazil,South America
+82,TRAIH,Trail's Head Gourmet Provisioners,Kirkland,USA,North America
+83,VAFFE,Vaffeljernet,Århus,Denmark,Northern Europe
+84,VALON,IT,Unknown,Unknown,Unknown
+85,VICTE,Victuailles en stock,Lyon,France,Western Europe
+86,VINET,Vins et alcools Chevalier,Reims,France,Western Europe
+87,Val2 ,IT,Unknown,Unknown,Unknown
+88,WANDK,Die Wandernde Kuh,Stuttgart,Germany,Western Europe
+89,WARTH,Wartian Herkku,Oulu,Finland,Scandinavia
+90,WELLI,Wellington Importadora,Resende,Brazil,South America
+91,WHITC,White Clover Markets,Seattle,USA,North America
+92,WILMK,Wilman Kala,Helsinki,Finland,Scandinavia
+93,WOLZA,Wolski  Zajazd,Warszawa,Poland,Eastern Europe
