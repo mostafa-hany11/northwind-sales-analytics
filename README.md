@@ -1,8 +1,10 @@
 # Northwind Sales Analytics: from operational database to management decisions
 
-An end-to-end business-intelligence project for a food trading company: a **Python ETL pipeline** moves three years of sales data (2020–2022, ~163,000 order lines) from the operational database into a **star-schema data warehouse**, **28 automated data-quality checks** test it, **SQL** answers 17 business questions, and an **interactive dashboard** (HTML + Power BI) presents the results. The project ends with a **management report** with concrete recommendations.
+An end-to-end business-intelligence project for a food trading company: a **Python ETL pipeline** moves three years of sales data (2020–2022, ~163,000 order lines) from the operational database into a **star-schema data warehouse**, **28 automated data-quality checks** test it, **SQL** answers 17 business questions, and an **interactive dashboard** presents the results. The warehouse is also exported as a **Power BI-ready model** with DAX measures. The project ends with a **management report** with concrete recommendations.
 
-![Dashboard](images/dashboard.png)
+**▶ [Open the live interactive dashboard](https://mostafa-hany11.github.io/northwind-sales-analytics/)** (filters by year and category)
+
+[![Dashboard](images/dashboard.png)](https://mostafa-hany11.github.io/northwind-sales-analytics/)
 
 ## The main finding
 23 % of orders are delivered late. Comparing the three shipping companies shows almost no difference (22.7–23.5 %). The real cause is the **delivery date the company promises**: orders promised within a week are late 65 % of the time, orders promised four or more weeks ahead never are, while shipping always takes about 8 days. **Orders promised in under 14 days cause 89 % of all late deliveries.** The fix is in the order process, not in the choice of carrier.
@@ -28,7 +30,7 @@ flowchart LR
     B --> Q[28 data-quality checks<br/>+ reconciliation]
     C --> D[SQL analysis]
     C --> E[HTML dashboard]
-    C --> F[Power BI]
+    C --> F[Power BI-ready export<br/>CSV + DAX measures]
     D --> G[Management report]
 ```
 
@@ -49,7 +51,7 @@ A1 Yearly KPIs with growth · A2 ABC / Pareto analysis of products · A3 RFM cus
 | **Data engineering** | ETL in Python/pandas, full reload, reconciliation against the source, CSV export for BI |
 | **Data quality** | 28 rule-based checks (completeness, uniqueness, validity, consistency, referential integrity), written report |
 | **SQL** | multi-table joins, aggregation, `CASE`, CTEs, window functions (`LAG`, `NTILE`, `ROW_NUMBER`, running `SUM`) |
-| **BI & visualisation** | Power BI model with DAX measures and time intelligence; interactive HTML dashboard (Plotly) |
+| **BI & visualisation** | interactive web dashboard (Plotly, JavaScript) with filters, KPIs and year-over-year deltas; Power BI-ready export with DAX measures incl. time intelligence |
 | **Business analysis** | KPI definition, Pareto/ABC, RFM, root-cause analysis, recommendations for management |
 
 ## Project structure
@@ -59,8 +61,8 @@ data/warehouse/      northwind_dw.db – star schema, built by the ETL (not in g
 etl/                 extract_transform_load.py · data_quality.py
 sql/                 01_business_questions.sql · 02_advanced_analysis.sql
 notebooks/           01 SQL on the source · 02 warehouse + advanced analysis
-dashboard/           build_dashboard.py · template.html · index.html (open in a browser)
-powerbi/             dax_measures.txt · build guide · data/ (CSV export of the star schema)
+dashboard/           build_dashboard.py · template.html · index.html (live version linked above)
+powerbi/             Power BI-ready export: data/ (star-schema CSVs) · dax_measures.txt · build guide
 docs/                architecture · business report · data-quality report
 images/              dashboard and chart images
 output/              CSV results of notebook 01
@@ -71,10 +73,10 @@ Requires Python 3.10+ with `pandas`, `matplotlib`, `jupyter` (e.g. Anaconda).
 ```bash
 python etl/extract_transform_load.py   # build the warehouse (~6 s) and reconcile with the source
 python etl/data_quality.py             # run the 28 checks, write docs/data_quality_report.md
-python dashboard/build_dashboard.py    # build dashboard/index.html
+python dashboard/build_dashboard.py    # build dashboard/index.html (published on the gh-pages branch)
 jupyter notebook notebooks/            # open and run the notebooks
 ```
-Power BI: follow [powerbi/POWERBI_BUILD_GUIDE_AR.md](powerbi/POWERBI_BUILD_GUIDE_AR.md) with the CSVs in `powerbi/data/`.
+Optional: to rebuild the dashboard in Power BI, load the CSVs in `powerbi/data/` and the measures in [powerbi/dax_measures.txt](powerbi/dax_measures.txt); a step-by-step guide (Arabic) is in [powerbi/POWERBI_BUILD_GUIDE_AR.md](powerbi/POWERBI_BUILD_GUIDE_AR.md).
 
 ## Data
 [Northwind](https://github.com/jpwhite3/northwind-SQLite3), the well-known Microsoft sample database of a food trading company, in an extended version with orders from 2012 to 2023. This project analyses the last three full years, 2020–2022: 4,148 orders, 162,787 order lines, 93 customers, 77 products.

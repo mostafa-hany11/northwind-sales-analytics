@@ -9,7 +9,7 @@ flowchart LR
     B --> Q[Data-quality checks<br/>28 checks + reconciliation]
     C --> D[SQL analysis<br/>notebooks 01 & 02]
     C --> E[HTML dashboard<br/>Plotly]
-    C -->|CSV export| F[Power BI<br/>DAX measures]
+    C -->|CSV export| F[Power BI-ready model<br/>DAX measures]
     D --> G[Business report &<br/>recommendations]
 ```
 

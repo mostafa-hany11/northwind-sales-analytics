@@ -2,6 +2,8 @@
 
 # دليل بناء الـ Dashboard في Power BI (حوالي ساعة)
 
+> **اختياري.** المشروع كامل من غير الخطوة دي: الـ Dashboard التفاعلي موجود في `dashboard/index.html`. الدليل ده لو حبيت تعمل نفس الـ Dashboard في Power BI بعدين.
+
 الداتا جاهزة في فولدر `powerbi/data`. دي **7 جداول** على شكل **Star schema** (جداول حقائق في النص، وحواليها جداول الأوصاف). المطلوب منك تربطهم ببعض وتبني نفس الـ Dashboard اللي في `images/dashboard.png`.
 
 > لو الفولدر `powerbi/data` مش موجود، شغّل الأول: `python etl/extract_transform_load.py`

@@ -46,5 +46,5 @@ Products flagged as discontinued in the product master data sold until the last 
 | 6 | Remove or correct the two test customer records; add input validation for customer IDs | IT | Clean master data |
 
 ## Method and limits
-Data from the operational database was loaded into a star-schema warehouse with a Python ETL pipeline, checked with 28 data-quality rules and reconciled with the source (same row count and revenue to the cent). The analysis used SQL (joins, CTEs, window functions) and is shown in a Power BI / HTML dashboard.
+Data from the operational database was loaded into a star-schema warehouse with a Python ETL pipeline, checked with 28 data-quality rules and reconciled with the source (same row count and revenue to the cent). The analysis used SQL (joins, CTEs, window functions) and is shown in an interactive dashboard.
 Limits: the data is the extended **Northwind sample database** (partly generated, so patterns are more even than in a real company); it contains no costs, so the review covers revenue, not profit; no discounts were given in 2020–2022.

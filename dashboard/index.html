@@ -3,95 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northwind Sales Dashboard 2020–2022</title>
+<title>Northwind Traders · Sales & Delivery Dashboard 2020–2022</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <style>
   .viz-root {
     color-scheme: light;
-    --page: #f5f6f8;
+    --page: #f3f5f8;
     --surface-1: #ffffff;
-    --border: #e3e6ea;
-    --grid: #ececec;
-    --text-primary: #191919;
-    --text-secondary: #666666;
-    --series-1: #257de0;
-    --series-1-soft: #cfd4da;
+    --border: #e4e8ee;
+    --grid: #eef1f5;
+    --text-primary: #172033;
+    --text-secondary: #5f6b7c;
+    --text-muted: #8a95a5;
+    --brand: #1b1f24;
+    --brand-2: #2e353e;
+    --series-1: #0f766e;
+    --series-1-fill: rgba(15, 118, 110, .10);
+    --muted-mark: #cbd5e1;
+    --late-1: #e39a94; --late-2: #d4706a; --late-3: #bd4b45; --late-4: #97302f; --late-5: #6e2023;
+    --late-fill: rgba(189, 75, 69, .10);
+    --good: #15803d;
+    --bad: #b42318;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
-      --page: #111111;
-      --surface-1: #191919;
-      --border: #2e2e2e;
-      --grid: #2b2b2b;
-      --text-primary: #efefef;
-      --text-secondary: #9c9c9c;
-      --series-1: #338ced;
-      --series-1-soft: #3d434a;
+      --page: #0d1117;
+      --surface-1: #161b22;
+      --border: #262d38;
+      --grid: #212833;
+      --text-primary: #e8edf3;
+      --text-secondary: #9aa6b5;
+      --text-muted: #6f7b8b;
+      --brand: #0d1014;
+      --brand-2: #1c2229;
+      --series-1: #2bb3a3;
+      --series-1-fill: rgba(43, 179, 163, .14);
+      --muted-mark: #3a4350;
+      /* ordinal ramp reversed for the dark surface: low values sit nearest the surface */
+      --late-1: #9a3431; --late-2: #b9443e; --late-3: #d25d55; --late-4: #e3827a; --late-5: #f0aaa3;
+      --late-fill: rgba(210, 93, 85, .14);
+      --good: #3fb950;
+      --bad: #f47067;
+      --shadow: none;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; }
   .viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
-    font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; padding: 24px; }
-  .wrap { max-width: 1280px; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-    gap: 16px; margin-bottom: 16px; }
-  h1 { font-size: 22px; margin: 0; font-weight: 650; }
-  .sub { color: var(--text-secondary); margin-top: 2px; }
-  .filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .filters label { color: var(--text-secondary); font-size: 13px; display: flex; gap: 6px; align-items: center; }
-  select, button { font: inherit; color: var(--text-primary); background: var(--surface-1);
-    border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
-  button { cursor: pointer; }
-  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-  .kpi .label { color: var(--text-secondary); font-size: 13px; }
-  .kpi .value { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .kpi .note { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    font: 14px/1.45 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- header */
+  .topbar { background: linear-gradient(120deg, var(--brand) 0%, var(--brand-2) 100%); color: #fff; padding: 22px 0 64px; }
+  .topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
+  .eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #9aa4b0; font-weight: 600; }
+  h1 { font-size: 26px; margin: 4px 0 2px; font-weight: 700; letter-spacing: -.01em; }
+  .sub { color: #c3cad3; font-size: 13px; }
+  .filters { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .08em;
+    text-transform: uppercase; color: #9aa4b0; font-weight: 600; }
+  select, .btn { font: inherit; font-size: 13.5px; color: #fff; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 7px 12px; min-width: 150px; }
+  select option { color: #172033; }
+  .btn { min-width: 0; cursor: pointer; }
+  .btn:hover, select:hover { background: rgba(255,255,255,.14); }
+
+  main { margin-top: -44px; padding-bottom: 32px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+
+  /* ---------- KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .kpi { padding: 16px 18px 12px; display: flex; flex-direction: column; }
+  .kpi .label { color: var(--text-secondary); font-size: 12.5px; font-weight: 500; }
+  .kpi .value { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .delta { font-size: 12px; margin-top: 2px; color: var(--text-muted); font-weight: 500; min-height: 18px; }
+  .delta .up { color: var(--good); } .delta .down { color: var(--bad); }
+  .spark { margin-top: 8px; height: 30px; width: 100%; }
+  .spark path.line { fill: none; stroke: var(--series-1); stroke-width: 1.6; }
+  .spark path.area { fill: var(--series-1-fill); stroke: none; }
+  .spark.late path.line { stroke: var(--late-3); }
+  .spark.late path.area { fill: var(--late-fill); }
+
+  /* ---------- insights */
+  .section-title { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary);
+    font-weight: 600; margin: 26px 0 10px; }
+  .insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .insight { padding: 16px 18px; border-left: 4px solid var(--series-1); }
+  .insight.warn { border-left-color: var(--late-3); }
+  .insight .big { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .insight .head { font-weight: 600; margin-top: 2px; }
+  .insight .text { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+
+  /* ---------- charts */
+  .grid { display: grid; gap: 14px; }
+  .g-1 { grid-template-columns: 1fr; }
+  .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+  .g-2 { grid-template-columns: 1.25fr 1fr; }
+  .chart { padding: 16px 18px 8px; }
   .chart h2 { font-size: 15px; margin: 0; font-weight: 600; }
-  .chart .desc { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 4px; }
+  .chart .desc { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 6px; }
   .plot { height: 300px; }
-  .insight { border-left: 3px solid var(--series-1); }
-  footer { color: var(--text-secondary); font-size: 12px; margin-top: 16px; }
-  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+  .plot.tall { height: 340px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 0 0 4px; }
+  .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--series-1); vertical-align: middle; margin-right: 6px; }
+  .legend i.dash { border-top: 2px dashed var(--text-muted); }
+
+  footer { color: var(--text-muted); font-size: 12px; padding: 18px 0 28px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); margin-top: 26px; }
+  footer a { color: var(--series-1); text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } .g-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .kpis, .insights, .g-3, .g-2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="viz-root">
-<div class="wrap">
-  <header>
+<header class="topbar">
+  <div class="wrap">
     <div>
-      <h1>Northwind Sales Dashboard 2020–2022</h1>
-      <div class="sub">Food trading company · revenue = price × quantity × (1 − discount) · source: star-schema warehouse</div>
+      <div class="eyebrow">Northwind Traders · Sales & delivery review</div>
+      <h1>Sales Dashboard 2020–2022</h1>
+      <div class="sub">4,148 orders · 93 customers · 21 countries · source: star-schema data warehouse</div>
     </div>
     <div class="filters">
       <label>Year <select id="f-year"></select></label>
       <label>Category <select id="f-category"></select></label>
-      <button id="f-reset" type="button">Reset</button>
+      <button id="f-reset" class="btn" type="button">Reset</button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main class="wrap">
   <section class="kpis" aria-label="Key figures">
-    <div class="card kpi"><div class="label">Revenue</div><div class="value" id="k-revenue">–</div><div class="note" id="k-revenue-note"></div></div>
-    <div class="card kpi"><div class="label">Orders</div><div class="value" id="k-orders">–</div><div class="note" id="k-orders-note"></div></div>
-    <div class="card kpi"><div class="label">Active customers</div><div class="value" id="k-customers">–</div><div class="note">ordered at least once</div></div>
-    <div class="card kpi"><div class="label">Avg order value</div><div class="value" id="k-aov">–</div><div class="note" id="k-aov-note">revenue ÷ orders</div></div>
-    <div class="card kpi"><div class="label">Orders shipped late</div><div class="value" id="k-late">–</div><div class="note">shipped after the promised day</div></div>
+    <div class="card kpi"><div class="label">Revenue</div><div class="value" id="k-revenue">–</div><div class="delta" id="d-revenue"></div><svg class="spark" id="s-revenue" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi"><div class="label">Orders</div><div class="value" id="k-orders">–</div><div class="delta" id="d-orders"></div><svg class="spark" id="s-orders" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi"><div class="label">Active customers</div><div class="value" id="k-customers">–</div><div class="delta" id="d-customers"></div><svg class="spark" id="s-customers" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi"><div class="label">Avg order value</div><div class="value" id="k-aov">–</div><div class="delta" id="d-aov"></div><svg class="spark" id="s-aov" preserveAspectRatio="none"></svg></div>
+    <div class="card kpi"><div class="label">Orders shipped late</div><div class="value" id="k-late">–</div><div class="delta" id="d-late"></div><svg class="spark late" id="s-late" preserveAspectRatio="none"></svg></div>
   </section>
 
-  <section class="grid">
-    <div class="card chart"><h2>Revenue by month</h2><div class="desc">Peaks in July, August and December; low in April.</div><div class="plot" id="c-month"></div></div>
-    <div class="card chart"><h2>Revenue by category</h2><div class="desc">Beverages lead, mainly through one premium wine.</div><div class="plot" id="c-category"></div></div>
-    <div class="card chart"><h2>Top 10 products</h2><div class="desc">Côte de Blaye alone brings about 12 % of all revenue.</div><div class="plot" id="c-product"></div></div>
-    <div class="card chart"><h2>Top 10 countries</h2><div class="desc">USA, France and Germany are the largest markets.</div><div class="plot" id="c-country"></div></div>
-    <div class="card chart insight"><h2>Late orders by promised delivery window</h2><div class="desc">The shorter the promise, the later the order. Shipping takes ~8 days whatever is promised.</div><div class="plot" id="c-window"></div></div>
-    <div class="card chart"><h2>Late orders by shipper</h2><div class="desc">The carriers perform almost the same, so they are not the cause.</div><div class="plot" id="c-shipper"></div></div>
+  <div class="section-title">Key findings · 2020–2022</div>
+  <section class="insights">
+    <div class="card insight warn"><div class="big">89 %</div><div class="head">of late orders were promised in under 14 days</div>
+      <div class="text">Shipping takes ~8 days whatever is promised. The fix is realistic promise dates, not a new carrier.</div></div>
+    <div class="card insight"><div class="big">16.8 %</div><div class="head">of revenue from "discontinued" products</div>
+      <div class="text">8 products flagged as discontinued still sold until Dec 2022 – a master-data issue or a hidden revenue risk.</div></div>
+    <div class="card insight"><div class="big">12.1 %</div><div class="head">of revenue from a single product</div>
+      <div class="text">Côte de Blaye alone; 16 of 77 products bring half of all revenue. Customers, by contrast, are not concentrated.</div></div>
   </section>
 
-  <footer>Data: extended Northwind sample database (partly generated). Built with SQL, Python (ETL into a star schema) and Plotly. With a category selected, orders and customers count orders that contain that category.</footer>
-</div>
+  <div class="section-title">Sales</div>
+  <section class="grid g-1">
+    <div class="card chart"><h2>Revenue by month</h2>
+      <div class="desc">On average, July, August and December peak; April is the weakest month.</div>
+      <div class="legend"><span><i></i>Monthly revenue</span><span><i class="dash"></i>Average month</span></div>
+      <div class="plot" id="c-month"></div></div>
+  </section>
+  <section class="grid g-3">
+    <div class="card chart"><h2>Revenue by category</h2><div class="desc">Beverages lead, driven by one premium wine.</div><div class="plot tall" id="c-category"></div></div>
+    <div class="card chart"><h2>Top 10 products</h2><div class="desc">The ten best sellers by revenue.</div><div class="plot tall" id="c-product"></div></div>
+    <div class="card chart"><h2>Top 10 countries</h2><div class="desc">USA, France and Germany: 38 % of all revenue.</div><div class="plot tall" id="c-country"></div></div>
+  </section>
+
+  <div class="section-title">Delivery</div>
+  <section class="grid g-2">
+    <div class="card chart"><h2>Late orders by promised delivery window</h2>
+      <div class="desc">The shorter the promise, the more often the order is late. Darker = more late.</div>
+      <div class="plot" id="c-window"></div></div>
+    <div class="card chart"><h2>Late orders by shipper</h2>
+      <div class="desc">All carriers sit close to the overall rate, so they are not the cause.</div>
+      <div class="legend"><span><i class="dash"></i>All orders</span></div>
+      <div class="plot" id="c-shipper"></div></div>
+  </section>
+
+  <footer>
+    <span>Data: extended Northwind sample database (partly generated) · revenue = price × quantity × (1 − discount) · late = shipped after the promised day. With a category selected, orders and customers count orders that contain that category; delivery figures cover whole orders.</span>
+    <a href="https://github.com/mostafa-hany11/northwind-sales-analytics">Project on GitHub →</a>
+  </footer>
+</main>
 </div>
 
 <script>
@@ -99,7 +192,7 @@ const DATA = {"lookups":{"category":["Beverages","Condiments","Confections","Dai
 const L = DATA.lookups;
 const col = (table) => Object.fromEntries(table.columns.map((c, i) => [c, i]));
 const O = col(DATA.orders), P = col(DATA.products);
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const YEARS = [2020, 2021, 2022];
 
 const css = (name) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
 const fmtMoney = (v) => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : v.toFixed(0);
@@ -107,56 +200,85 @@ const fmtInt = (v) => Math.round(v).toLocaleString('en-US');
 
 // ---------- filters
 const fYear = document.getElementById('f-year'), fCat = document.getElementById('f-category');
-fYear.innerHTML = ['All years', 2020, 2021, 2022].map((y, i) => `<option value="${i ? y : ''}">${y}</option>`).join('');
+fYear.innerHTML = '<option value="">All years</option>' + YEARS.map(y => `<option value="${y}">${y}</option>`).join('');
 fCat.innerHTML = '<option value="">All categories</option>' + L.category.map((c, i) => `<option value="${i}">${c}</option>`).join('');
 fYear.onchange = fCat.onchange = render;
 document.getElementById('f-reset').onclick = () => { fYear.value = ''; fCat.value = ''; render(); };
 
-function filtered(year, cat) {
-  return DATA.orders.rows.filter(r => (year === null || r[O.year] === year) && (cat === null || r[O.category] === cat));
-}
+const filtered = (year, cat) => DATA.orders.rows.filter(r =>
+  (year === null || r[O.year] === year) && (cat === null || r[O.category] === cat));
 
 function kpis(rows) {
-  const orders = new Map();               // order_id -> is_late
-  const customers = new Set();
+  const orders = new Map(), customers = new Set();
   let revenue = 0;
   for (const r of rows) { revenue += r[O.revenue]; orders.set(r[O.order_id], r[O.is_late]); customers.add(r[O.customer]); }
   let late = 0; for (const v of orders.values()) late += v;
-  return { revenue, orders: orders.size, customers: customers.size, late: orders.size ? late / orders.size : 0 };
+  const n = orders.size;
+  return { revenue, orders: n, customers: customers.size, aov: n ? revenue / n : 0, late: n ? late / n : 0 };
 }
 
-// ---------- charts
-function baseLayout(extra = {}) {
+// Monthly KPI series for the sparklines
+function monthly(rows) {
+  const g = new Map();
+  for (const r of rows) {
+    const k = r[O.year] * 100 + r[O.month];
+    if (!g.has(k)) g.set(k, []);
+    g.get(k).push(r);
+  }
+  return [...g.keys()].sort((a, b) => a - b).map(k => kpis(g.get(k)));
+}
+
+function spark(id, values) {
+  const svg = document.getElementById(id);
+  const w = 200, h = 30, pad = 2;
+  if (values.length < 2) { svg.innerHTML = ''; return; }
+  const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
+  const pts = values.map((v, i) => [i / (values.length - 1) * w, pad + (h - 2 * pad) * (1 - (v - min) / span)]);
+  const line = 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(',')).join('L');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<path class="area" d="${line}L${w},${h}L0,${h}Z"/><path class="line" d="${line}" vector-effect="non-scaling-stroke"/>`;
+}
+
+function delta(id, cur, prev, prevYear, suffix, { points = false, lowerIsBetter = false } = {}) {
+  const el = document.getElementById(id);
+  if (prev === null) { el.textContent = 'first year in scope'; return; }
+  const d = points ? 100 * (cur - prev) : 100 * (cur / prev - 1);
+  const good = lowerIsBetter ? d <= 0 : d >= 0;
+  const label = suffix ? `${prevYear + 1} vs ${prevYear}` : `vs ${prevYear}`;
+  el.innerHTML = `<span class="${good ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}${points ? ' pts' : ' %'}</span> · ${label}`;
+}
+
+// ---------- chart helpers
+function layout(extra = {}) {
   return Object.assign({
-    margin: { l: 10, r: 16, t: 8, b: 36 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { family: 'Segoe UI, system-ui, sans-serif', size: 12, color: css('--text-secondary') },
-    hoverlabel: { bgcolor: css('--surface-1'), bordercolor: css('--border'), font: { color: css('--text-primary') } },
-    showlegend: false, bargap: 0.35,
+    margin: { l: 8, r: 16, t: 6, b: 34 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: 'Inter, Segoe UI, system-ui, sans-serif', size: 12, color: css('--text-secondary') },
+    hoverlabel: { bgcolor: css('--surface-1'), bordercolor: css('--border'), font: { color: css('--text-primary'), size: 12.5 } },
+    showlegend: false, bargap: 0.38,
   }, extra);
 }
 const axis = (extra = {}) => Object.assign({ gridcolor: css('--grid'), zeroline: false, linecolor: css('--border'),
   tickfont: { color: css('--text-secondary') }, automargin: true, fixedrange: true }, extra);
 const CONFIG = { displayModeBar: false, responsive: true };
 
-function hbar(el, labels, values, fmt, hoverFmt) {
-  // largest at the top
-  Plotly.react(el, [{
-    type: 'bar', orientation: 'h', y: labels.slice().reverse(), x: values.slice().reverse(),
-    marker: { color: css('--series-1'), cornerradius: 4 },
-    text: values.slice().reverse().map(fmt), textposition: 'outside', cliponaxis: false,
-    textfont: { color: css('--text-primary') },
-    hovertemplate: '%{y}<br><b>%{customdata}</b><extra></extra>', customdata: values.slice().reverse().map(hoverFmt || fmt),
-  }], baseLayout({ xaxis: axis({ showgrid: true, showticklabels: false }), yaxis: axis({ showgrid: false, ticksuffix: '  ' }),
-    margin: { l: 10, r: 56, t: 6, b: 10 } }), CONFIG);
+// Width of the longest label, so bar charts reserve exactly enough room on the left
+const ctx = document.createElement('canvas').getContext('2d');
+function labelWidth(labels) {
+  ctx.font = '12px Inter, "Segoe UI", system-ui, sans-serif';
+  return Math.ceil(Math.max(...labels.map(t => ctx.measureText(t).width), 0)) + 18;
 }
 
-function vbar(el, labels, values, fmt, hoverExtra, yTitle) {
+function hbar(el, labels, values, colors) {
+  const rev = a => a.slice().reverse();
   Plotly.react(el, [{
-    type: 'bar', x: labels, y: values, marker: { color: css('--series-1'), cornerradius: 4 },
-    text: values.map(fmt), textposition: 'outside', cliponaxis: false, textfont: { color: css('--text-primary') },
-    customdata: hoverExtra, hovertemplate: '%{x}<br><b>%{text}</b> late<br>%{customdata}<extra></extra>',
-  }], baseLayout({ xaxis: axis({ showgrid: false, title: { text: yTitle, font: { size: 12 } } }),
-    yaxis: axis({ ticksuffix: ' %', rangemode: 'tozero', range: [0, Math.max(...values, 1) * 1.18] }) }), CONFIG);
+    type: 'bar', orientation: 'h', y: rev(labels), x: rev(values),
+    marker: { color: colors ? rev(colors) : css('--series-1'), cornerradius: 4 },
+    text: rev(values).map(fmtMoney), textposition: 'outside', cliponaxis: false,
+    textfont: { color: css('--text-primary'), size: 11.5 },
+    hovertemplate: '%{y}<br><b>%{text}</b><extra></extra>',
+  }], layout({ xaxis: axis({ showgrid: false, showticklabels: false, range: [0, Math.max(...values, 1) * 1.22] }),
+    yaxis: axis({ showgrid: false, ticksuffix: '  ', automargin: false }),
+    margin: { l: labelWidth(labels), r: 8, t: 4, b: 8 } }), CONFIG);
 }
 
 function render() {
@@ -165,76 +287,102 @@ function render() {
   const rows = filtered(year, cat);
   const k = kpis(rows);
 
-  // KPI cards, with change vs. previous year when one year is selected
+  // ---- KPI values
   document.getElementById('k-revenue').textContent = fmtMoney(k.revenue);
   document.getElementById('k-orders').textContent = fmtInt(k.orders);
   document.getElementById('k-customers').textContent = fmtInt(k.customers);
-  document.getElementById('k-aov').textContent = k.orders ? fmtMoney(k.revenue / k.orders) : '–';
+  document.getElementById('k-aov').textContent = fmtMoney(k.aov);
   document.getElementById('k-late').textContent = (100 * k.late).toFixed(1) + ' %';
-  const notes = { rev: 'all three years', ord: 'all three years' };
-  if (year && year > 2020) {
-    const p = kpis(filtered(year - 1, cat));
-    const pct = (a, b) => `${a >= b ? '▲' : '▼'} ${Math.abs(100 * (a / b - 1)).toFixed(1)} % vs ${year - 1}`;
-    notes.rev = pct(k.revenue, p.revenue); notes.ord = pct(k.orders, p.orders);
-  } else if (year) { notes.rev = notes.ord = 'first year in scope'; }
-  document.getElementById('k-revenue-note').textContent = notes.rev;
-  document.getElementById('k-orders-note').textContent = notes.ord;
 
-  // Revenue by month (one line; 36 months for all years, 12 for one year)
+  // ---- deltas: selected year vs. year before; for all years, 2022 vs. 2021
+  const cmpYear = year ?? 2022;
+  const cur = year ? k : kpis(filtered(2022, cat));
+  const prev = cmpYear > 2020 ? kpis(filtered(cmpYear - 1, cat)) : null;
+  const suffix = year ? '' : 'latest';
+  ['revenue', 'orders', 'customers', 'aov'].forEach(m =>
+    delta('d-' + m, cur[m], prev ? prev[m] : null, cmpYear - 1, suffix));
+  delta('d-late', cur.late, prev ? prev.late : null, cmpYear - 1, suffix, { points: true, lowerIsBetter: true });
+
+  // ---- sparklines (one point per month of the selection)
+  const m = monthly(rows);
+  spark('s-revenue', m.map(x => x.revenue)); spark('s-orders', m.map(x => x.orders));
+  spark('s-customers', m.map(x => x.customers)); spark('s-aov', m.map(x => x.aov)); spark('s-late', m.map(x => x.late));
+
+  // ---- revenue by month, with the average month as a dashed reference line
   const byMonth = new Map();
   for (const r of rows) { const key = r[O.year] * 100 + r[O.month]; byMonth.set(key, (byMonth.get(key) || 0) + r[O.revenue]); }
   const keys = [...byMonth.keys()].sort((a, b) => a - b);
   const xs = keys.map(k2 => `${Math.floor(k2 / 100)}-${String(k2 % 100).padStart(2, '0')}-01`);
-  Plotly.react('c-month', [{
-    type: 'scatter', mode: 'lines+markers', x: xs, y: keys.map(k2 => byMonth.get(k2)),
-    line: { color: css('--series-1'), width: 2 }, marker: { size: 8, color: css('--series-1'), line: { color: css('--surface-1'), width: 2 } },
-    hovertemplate: '%{x|%b %Y}<br><b>%{customdata}</b><extra></extra>', customdata: keys.map(k2 => fmtMoney(byMonth.get(k2))),
-  }], baseLayout({ hovermode: 'x', xaxis: axis({ showgrid: false, tickformat: year ? '%b' : '%b %Y', showspikes: true,
-      spikemode: 'across', spikethickness: 1, spikecolor: css('--text-secondary'), spikedash: 'dot' }),
-    yaxis: axis({ rangemode: 'tozero', tickformat: '.2s' }) }), CONFIG);
+  const ys = keys.map(k2 => byMonth.get(k2));
+  const avg = ys.reduce((a, b) => a + b, 0) / (ys.length || 1);
+  Plotly.react('c-month', [
+    { type: 'scatter', mode: 'lines', x: [xs[0], xs[xs.length - 1]], y: [avg, avg], hoverinfo: 'skip',
+      line: { color: css('--text-muted'), width: 1.5, dash: 'dash' } },
+    { type: 'scatter', mode: 'lines+markers', x: xs, y: ys, fill: 'tozeroy', fillcolor: css('--series-1-fill'),
+      line: { color: css('--series-1'), width: 2, shape: 'spline', smoothing: .4 },
+      marker: { size: 8, color: css('--series-1'), line: { color: css('--surface-1'), width: 2 } },
+      customdata: ys.map(v => `${fmtMoney(v)} · ${v >= avg ? '+' : '−'}${Math.abs(100 * (v / avg - 1)).toFixed(0)} % vs avg`),
+      hovertemplate: '%{x|%B %Y}<br><b>%{customdata}</b><extra></extra>' },
+  ], layout({ hovermode: 'closest',
+    xaxis: axis({ showgrid: false, tickformat: year ? '%b' : '%b %Y', dtick: year ? 'M1' : 'M3' }),
+    yaxis: axis({ rangemode: 'tozero', tickformat: '.2s', range: [0, Math.max(...ys, 1) * 1.12] }) }), CONFIG);
 
-  // Revenue by category (always all categories; the selected one stays the same color, others fade)
+  // ---- revenue by category: always all categories; the selected one stays strong, the others fade
   const byCat = new Array(L.category.length).fill(0);
   for (const r of filtered(year, null)) byCat[r[O.category]] += r[O.revenue];
-  const catOrder = byCat.map((v, i) => i).sort((a, b) => byCat[b] - byCat[a]);
-  Plotly.react('c-category', [{
-    type: 'bar', orientation: 'h', y: catOrder.map(i => L.category[i]).reverse(), x: catOrder.map(i => byCat[i]).reverse(),
-    marker: { cornerradius: 4, color: catOrder.map(i => cat === null || i === cat ? css('--series-1') : css('--series-1-soft')).reverse() },
-    text: catOrder.map(i => fmtMoney(byCat[i])).reverse(), textposition: 'outside', cliponaxis: false, textfont: { color: css('--text-primary') },
-    hovertemplate: '%{y}<br><b>%{text}</b><extra></extra>',
-  }], baseLayout({ xaxis: axis({ showticklabels: false }), yaxis: axis({ showgrid: false, ticksuffix: '  ' }),
-    margin: { l: 10, r: 56, t: 6, b: 10 } }), CONFIG);
+  const order = byCat.map((v, i) => i).sort((a, b) => byCat[b] - byCat[a]);
+  hbar('c-category', order.map(i => L.category[i]), order.map(i => byCat[i]),
+       order.map(i => cat === null || i === cat ? css('--series-1') : css('--muted-mark')));
 
-  // Top 10 products
+  // ---- top 10 products
   const byProd = new Map();
-  for (const r of DATA.products.rows) {
+  for (const r of DATA.products.rows)
     if ((year === null || r[P.year] === year) && (cat === null || r[P.category] === cat))
       byProd.set(r[P.product], (byProd.get(r[P.product]) || 0) + r[P.revenue]);
-  }
-  const topProd = [...byProd.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  hbar('c-product', topProd.map(([i]) => L.product[i]), topProd.map(([, v]) => v), fmtMoney);
+  const topP = [...byProd.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  hbar('c-product', topP.map(([i]) => L.product[i]), topP.map(([, v]) => v));
 
-  // Top 10 countries
-  const byCountry = new Map();
-  for (const r of rows) byCountry.set(r[O.country], (byCountry.get(r[O.country]) || 0) + r[O.revenue]);
-  const topC = [...byCountry.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  hbar('c-country', topC.map(([i]) => L.country[i]), topC.map(([, v]) => v), fmtMoney);
+  // ---- top 10 countries
+  const byC = new Map();
+  for (const r of rows) byC.set(r[O.country], (byC.get(r[O.country]) || 0) + r[O.revenue]);
+  const topC = [...byC.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  hbar('c-country', topC.map(([i]) => L.country[i]), topC.map(([, v]) => v));
 
-  // Late % by promised window and by shipper (distinct orders)
+  // ---- delivery: late % by promised window and by shipper (distinct orders, category filter not applied)
+  const orderRows = filtered(year, null);
   const lateBy = (field, n) => {
     const seen = new Set(), tot = new Array(n).fill(0), late = new Array(n).fill(0);
-    for (const r of rows) { if (seen.has(r[O.order_id])) continue; seen.add(r[O.order_id]); tot[r[field]]++; late[r[field]] += r[O.is_late]; }
-    return { pct: tot.map((t, i) => t ? 100 * late[i] / t : 0), tot, late };
+    for (const r of orderRows) { if (seen.has(r[O.order_id])) continue; seen.add(r[O.order_id]); tot[r[field]]++; late[r[field]] += r[O.is_late]; }
+    return { pct: tot.map((t, i) => t ? 100 * late[i] / t : 0), tot, late, all: 100 * late.reduce((a, b) => a + b, 0) / Math.max(1, tot.reduce((a, b) => a + b, 0)) };
   };
+  const ramp = [1, 2, 3, 4, 5].map(i => css('--late-' + i));
   const w = lateBy(O.window, L.window.length);
-  vbar('c-window', L.window.map(s => s + ' days'), w.pct, v => v.toFixed(0) + ' %',
-       w.tot.map((t, i) => `${fmtInt(w.late[i])} of ${fmtInt(t)} orders`), 'days promised to the customer');
+  Plotly.react('c-window', [{
+    type: 'bar', x: L.window.map(s => s + ' days'), y: w.pct,
+    marker: { cornerradius: 4, color: w.pct.map(v => ramp[Math.min(4, Math.floor(v / 15))]) },
+    text: w.pct.map(v => v.toFixed(0) + ' %'), textposition: 'outside', cliponaxis: false,
+    textfont: { color: css('--text-primary'), size: 12 },
+    customdata: w.tot.map((t, i) => `${fmtInt(w.late[i])} of ${fmtInt(t)} orders late`),
+    hovertemplate: 'Promised %{x}<br><b>%{text}</b> · %{customdata}<extra></extra>',
+  }], layout({ xaxis: axis({ showgrid: false, title: { text: 'days promised to the customer', font: { size: 12 } } }),
+    yaxis: axis({ ticksuffix: ' %', range: [0, Math.max(...w.pct, 1) * 1.2] }) }), CONFIG);
+
   const s = lateBy(O.shipper, L.shipper.length);
-  vbar('c-shipper', L.shipper, s.pct, v => v.toFixed(1) + ' %',
-       s.tot.map((t, i) => `${fmtInt(s.late[i])} of ${fmtInt(t)} orders`), '');
+  Plotly.react('c-shipper', [{
+    type: 'bar', x: L.shipper, y: s.pct, marker: { color: css('--late-3'), cornerradius: 4 },
+    text: s.pct.map(v => v.toFixed(1) + ' %'), textposition: 'outside', cliponaxis: false,
+    textfont: { color: css('--text-primary'), size: 12 },
+    customdata: s.tot.map((t, i) => `${fmtInt(s.late[i])} of ${fmtInt(t)} orders late`),
+    hovertemplate: '%{x}<br><b>%{text}</b> · %{customdata}<extra></extra>',
+  }], layout({ bargap: 0.5,
+    shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: s.all, y1: s.all,
+               line: { color: css('--text-muted'), width: 1.5, dash: 'dash' } }],
+    xaxis: axis({ showgrid: false }), yaxis: axis({ ticksuffix: ' %', range: [0, Math.max(...s.pct, 1) * 1.35] }) }), CONFIG);
 }
 
 render();
+// re-draw once the web font is loaded, so axis labels are measured with the right font
+document.fonts.ready.then(render);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 </script>
 </body>

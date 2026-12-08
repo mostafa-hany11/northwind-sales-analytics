@@ -157,7 +157,7 @@
 | `notebooks/01_sql_analysis.ipynb` | بيشغّل الـ 9 أسئلة ويحفظ النتايج في `output/` |
 | `notebooks/02_warehouse_and_advanced_analysis.ipynb` | بيشغّل الـ ETL والفحوصات والتحليلات المتقدمة، مع رسومات وشرح |
 | `dashboard/build_dashboard.py` + `template.html` | بيبني `dashboard/index.html`، الـ Dashboard التفاعلي |
-| `powerbi/` | الـ DAX ودليل بناء Power BI والـ CSVs |
+| `powerbi/` | نسخة جاهزة لـ Power BI: الـ CSVs والـ DAX ودليل بناء (اختياري) |
 | `docs/business_report.md` | التقرير للإدارة: النتايج والتوصيات |
 | `docs/architecture.md` | رسم الـ architecture وقرارات التصميم |
 
@@ -199,7 +199,7 @@ python dashboard/build_dashboard.py
 | 2 | افتح notebook 01 واعمل Run All. اقرا كل query وقارنها بالجدول في الجزء 2. **عدّل** Q3 تجيب أعلى 5 بدل 10. |
 | 3 | اقرا `etl/extract_transform_load.py` من فوق لتحت (فيه تعليقات). افتح `docs/architecture.md`. ارسم الـ Star schema بإيدك على ورقة. |
 | 4 | شغّل `data_quality.py` واقرا التقرير. افتح notebook 02 واقرا التحليلات المتقدمة. |
-| 5 | ابني الـ Dashboard في Power BI بالدليل `powerbi/POWERBI_BUILD_GUIDE_AR.md`. |
+| 5 | افتح الـ Dashboard (`dashboard/index.html` أو اللينك اللي في الـ README) وجرّب الفلاتر، واشرح لنفسك كل chart بيقول إيه. (بناء نسخة Power BI اختياري، ودليله في `powerbi/POWERBI_BUILD_GUIDE_AR.md`.) |
 | 6 | اقرا `docs/business_report.md`. اتدرّب على "المشروع في دقيقة" بصوت عالي بالإنجليزي. |
 | 7 | اتدرّب على `docs/INTERVIEW_QA_EN.md`. خلي حد يسألك أسئلة عشوائية. |
 
